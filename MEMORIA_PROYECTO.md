@@ -1,8 +1,8 @@
 # MEMORIA DEL PROYECTO — Geoportal Elecciones 2026
 
 Bitácora viva del trabajo. Se actualiza al final de cada sesión o cambio importante.
-Complementa a `ARQUITECTURA.md` (qué hay y por qué) y a `FICHA_PROYECTO.md` (datos
-locales, fuera de Git).
+Complementa a `ARQUITECTURA.md` (qué hay y por qué; local, fuera de Git) y a
+`FICHA_PROYECTO.md` (datos locales, fuera de Git).
 
 ---
 
@@ -91,6 +91,7 @@ locales, fuera de Git).
 | 2026-12-09 | Auditoría de secretos de todo el historial | 0 coincidencias |
 | 2026-12-09 | Purga del ref de Supabase en el historial | `filter-branch` + push forzado |
 | 2026-12-09 | Repositorio público + seguridad | secret scanning y push protection activos |
+| 2026-12-09 | `ARQUITECTURA.md` retirado del repositorio | Se conserva local, ignorado por Git |
 
 ---
 
@@ -108,13 +109,15 @@ locales, fuera de Git).
 - **Parroquias no cargadas**: no hacen falta para este tablero.
 - **Next 16 con Cache Components**: las rutas usan `await connection()` para leer en
   tiempo de petición y no en el build.
+- **`ARQUITECTURA.md` fuera del repositorio** (por pedido del usuario): el documento
+  se conserva solo en local y queda en `.gitignore`.
 
 ---
 
 ## Archivos clave
 
 ```
-ARQUITECTURA.md              qué hay y por qué
+ARQUITECTURA.md              qué hay y por qué (local, fuera de Git)
 README.md                    cómo levantar el proyecto
 MEMORIA_PROYECTO.md          este archivo
 db/migrations/*.sql          esquema y vistas

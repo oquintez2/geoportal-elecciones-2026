@@ -11,6 +11,7 @@ dist/
 /resultados.csv
 GUIA_GEOPORTAL*.md
 FICHA_PROYECTO.md
+ARQUITECTURA.md
 CREDENCIALES*.md
 *.log
 .DS_Store
