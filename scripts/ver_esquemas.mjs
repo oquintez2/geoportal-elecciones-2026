@@ -1,0 +1,10 @@
+import { conexion } from "./lib.mjs";
+const c = conexion();
+await c.connect();
+const r = await c.query("select e.extname, n.nspname from pg_extension e join pg_namespace n on n.oid=e.extnamespace where e.extname='postgis'");
+console.log("postgis:", r.rows);
+const s = await c.query("show search_path");
+console.log("search_path:", s.rows[0].search_path);
+const esp = await c.query("select nspname from pg_namespace where nspname in ('public','extensions')");
+console.log("esquemas:", esp.rows.map((x) => x.nspname));
+await c.end();

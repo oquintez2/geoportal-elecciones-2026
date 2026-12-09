@@ -1,0 +1,14 @@
+{
+  "name": "elecciones-scripts",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Migraciones y carga del GeoPackage de elecciones a PostgreSQL/PostGIS",
+  "scripts": {
+    "migrar": "node migrar.mjs",
+    "cargar": "node cargar.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

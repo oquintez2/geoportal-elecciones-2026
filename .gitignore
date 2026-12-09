@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/
+/capas/
+/respaldos/
+/elecciones_2026.gpkg
+/resultados.csv
+GUIA_GEOPORTAL*.md
+FICHA_PROYECTO.md
+CREDENCIALES*.md
+*.log
+.DS_Store
