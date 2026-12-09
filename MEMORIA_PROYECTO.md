@@ -11,8 +11,9 @@ locales, fuera de Git).
 | Campo | Valor |
 |---|---|
 | Fecha | 2026-12-09 |
-| Fase | Geoportal funcionando en local; preparando GitHub |
+| Fase | Geoportal funcionando en local y subido a GitHub |
 | Sitio local | http://localhost:3100 (`next start` en modo producción) |
+| Repositorio | https://github.com/oquintez2/geoportal-elecciones-2026 (privado) |
 | Base | Supabase `<ref>` (PostgreSQL 17 + PostGIS) |
 | Datos cargados | 24 provincias · 221 cantones · 2.609 territorios · 27.690 resultados |
 | Salud | `GET /api/estado` → 200, `ok: true`, 222 alcaldías |
@@ -69,6 +70,7 @@ locales, fuera de Git).
 | 2026-12-09 | Build de producción + prueba local | OK |
 | 2026-12-09 | Documentación (`ARQUITECTURA`, `FICHA`, `README`) | — |
 | 2026-12-09 | Git local, primer commit | `58b3366` |
+| 2026-12-09 | Repositorio en GitHub y push | `oquintez2/geoportal-elecciones-2026` (privado) |
 
 ---
 
@@ -117,7 +119,7 @@ cd scripts && node cargar.mjs        # carga (solo tablas vacías)
 
 ## Pendientes
 
-- [ ] Crear el repositorio en GitHub y subir el primer commit.
+- [x] Crear el repositorio en GitHub y subir el primer commit.
 - [ ] Rotar las claves compartidas por chat antes de publicar.
 - [ ] Publicar en Vercel (guía B) y anotar la URL.
 - [ ] Tarea que evita la pausa de Supabase a los 7 días.
