@@ -11,15 +11,17 @@ locales, fuera de Git).
 | Campo | Valor |
 |---|---|
 | Fecha | 2026-12-09 |
-| Fase | Geoportal funcionando en local y subido a GitHub |
+| Fase | Geoportal en local, repositorio público en GitHub y auditado |
 | Sitio local | http://localhost:3100 (`next start` en modo producción) |
-| Repositorio | https://github.com/oquintez2/geoportal-elecciones-2026 (privado) |
+| Repositorio | https://github.com/oquintez2/geoportal-elecciones-2026 (**público**) |
 | Base | Supabase `<ref>` (PostgreSQL 17 + PostGIS) |
 | Datos cargados | 24 provincias · 221 cantones · 2.609 territorios · 27.690 resultados |
 | Salud | `GET /api/estado` → 200, `ok: true`, 222 alcaldías |
 | Build | `npm run build` sin errores (Next 16.5.1) |
 | Consola del navegador | sin errores |
 | Claves en el cliente | ninguna (verificado en `.next/static`) |
+| Auditoría de secretos | historial limpio, 0 alertas en GitHub |
+| Seguridad GitHub | secret scanning + push protection + Dependabot activos |
 
 ---
 
@@ -54,6 +56,21 @@ locales, fuera de Git).
   filtro por ADN resalta 7 provincias; Galápagos queda gris (sin datos de prefecto).
 - Producción (`next start`): salud 200 y sin errores de consola.
 
+### 4. Seguridad y claves
+- Búsqueda en **todos los commits** de `ghp_`, `sb_secret`, `sb_publishable`,
+  contraseña de la base, cadena `postgresql://` y JWT (`eyJhbGci`): **0 resultados**.
+- Se revisó la lista completa de archivos que existieron en el historial: nunca se
+  versionaron `.env*` reales, `FICHA_PROYECTO.md`, `capas/`, el GeoPackage ni los CSV.
+- Se eliminó el *ref* del proyecto de Supabase de **todo el historial** con
+  `git filter-branch` y se reescribió el remoto (`--force`). Los commits actuales son
+  `9d1807d`, `6286f77` y los siguientes.
+- GitHub: repositorio **público**, con *secret scanning*, *push protection* y
+  alertas de Dependabot activos. Consulta de alertas abiertas: **0**.
+- Regla para el despliegue: `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` se cargan
+  como *Environment Variables* en Vercel; nunca con prefijo `NEXT_PUBLIC_`.
+- **Pendiente crítico:** rotar el token de GitHub y las claves de Supabase que se
+  compartieron por chat, y regenerar las credenciales locales.
+
 ---
 
 ## Cronología
@@ -69,8 +86,11 @@ locales, fuera de Git).
 | 2026-12-09 | Ajustes de UX | Encuadre sin Galápagos, paleta por vista, leyenda de ganadores |
 | 2026-12-09 | Build de producción + prueba local | OK |
 | 2026-12-09 | Documentación (`ARQUITECTURA`, `FICHA`, `README`) | — |
-| 2026-12-09 | Git local, primer commit | `58b3366` |
-| 2026-12-09 | Repositorio en GitHub y push | `oquintez2/geoportal-elecciones-2026` (privado) |
+| 2026-12-09 | Git local, primer commit | `9d1807d` |
+| 2026-12-09 | Repositorio en GitHub y push | `oquintez2/geoportal-elecciones-2026` |
+| 2026-12-09 | Auditoría de secretos de todo el historial | 0 coincidencias |
+| 2026-12-09 | Purga del ref de Supabase en el historial | `filter-branch` + push forzado |
+| 2026-12-09 | Repositorio público + seguridad | secret scanning y push protection activos |
 
 ---
 
@@ -117,11 +137,31 @@ cd scripts && node cargar.mjs        # carga (solo tablas vacías)
 
 ---
 
+## Despliegue en Vercel (variables de entorno)
+
+El repositorio queda **público y sin secretos**; las credenciales viven solo en Vercel.
+En *Project → Settings → Environment Variables* crear, para Production y Preview:
+
+| Variable | Valor | Secreto |
+|---|---|---|
+| `SUPABASE_URL` | `https://<ref>.supabase.co` | no |
+| `SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_...` | sí (tratar como secreto) |
+
+Reglas:
+- **No** usar el prefijo `NEXT_PUBLIC_`: así la clave solo existe en el servidor.
+- Root Directory del proyecto en Vercel: `web/`.
+- Build: `npm run build` · Start: `npm start`.
+- La clave secreta `sb_secret` **no** se usa en este proyecto: no cargarla.
+- Tras rotar claves, actualizar estas variables y volver a desplegar.
+
+---
+
 ## Pendientes
 
 - [x] Crear el repositorio en GitHub y subir el primer commit.
-- [ ] Rotar las claves compartidas por chat antes de publicar.
-- [ ] Publicar en Vercel (guía B) y anotar la URL.
+- [x] Hacer público el repositorio y auditar todo el historial de secretos.
+- [ ] Rotar las claves compartidas por chat **antes** de publicar.
+- [ ] Cargar las variables en Vercel y desplegar (guía B); anotar la URL.
 - [ ] Tarea que evita la pausa de Supabase a los 7 días.
 - [ ] Opcional: parroquias/juntas parroquiales, concejales y CPCCS por provincia.
 - [ ] Primer respaldo en `respaldos/` (receta 7.3 de la guía).
