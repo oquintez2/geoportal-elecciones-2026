@@ -10,7 +10,7 @@ Complementa a `ARQUITECTURA.md` (qué hay y por qué; local, fuera de Git) y a
 
 | Campo | Valor |
 |---|---|
-| Fecha | 2026-12-09 |
+| Fecha | 2026-12-11 |
 | Fase | Geoportal en local, repositorio público en GitHub y auditado |
 | Sitio local | http://localhost:3100 (`next start` en modo producción) |
 | Repositorio | https://github.com/oquintez2/geoportal-elecciones-2026 (**público**) |
@@ -92,6 +92,7 @@ Complementa a `ARQUITECTURA.md` (qué hay y por qué; local, fuera de Git) y a
 | 2026-12-09 | Purga del ref de Supabase en el historial | `filter-branch` + push forzado |
 | 2026-12-09 | Repositorio público + seguridad | secret scanning y push protection activos |
 | 2026-12-09 | `ARQUITECTURA.md` retirado del repositorio | Se conserva local, ignorado por Git |
+| 2026-12-11 | Servidor local reiniciado | `next start` en 3100, build intacto |
 
 ---
 
@@ -111,6 +112,9 @@ Complementa a `ARQUITECTURA.md` (qué hay y por qué; local, fuera de Git) y a
   tiempo de petición y no en el build.
 - **`ARQUITECTURA.md` fuera del repositorio** (por pedido del usuario): el documento
   se conserva solo en local y queda en `.gitignore`.
+- **No hay `index.html` en el repositorio**: es un sitio Next.js (App Router). La
+  portada es `web/src/app/page.tsx`; el HTML se genera en el build (`web/.next/server/app/index.html`)
+  y en cada petición. Ese directorio no se versiona; Vercel lo produce al desplegar.
 
 ---
 
